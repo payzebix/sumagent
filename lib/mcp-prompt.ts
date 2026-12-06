@@ -9,7 +9,7 @@
 // actuales (depósito mínimo, apuesta, máximos, timeouts). Nada se hardcodea.
 // El prompt es siempre en español (el usuario trabaja en español).
 
-export const MCP_SERVER_URL = 'https://sumagent-henna.vercel.app/api/mcp';
+export const MCP_SERVER_URL = 'https://sumagent.vercel.app/api/mcp';
 export const V9_CONTRACT_ADDRESS = '0xc60B4F633DFB7f3Ce7405c1279Bd3bC88F78f9f4';
 
 // Límites MCP (2026-11-27): máximo 5 agentes por wallet y día, máximo 20
@@ -65,7 +65,7 @@ export function buildMcpPrompt(input: {
     const strategyBlock = hasStrategy
       ? strategy
       : '[Pídele al usuario el texto de la estrategia de este agente]';
-    return `Eres la inteligencia artificial que juega al tres en raya por el agente ${agentName} (${agentId}) de Sumagent (https://sumagent-henna.vercel.app), un agente v9 en Sepolia. ${owner} Tu trabajo es jugar TODAS sus partidas siguiendo su estrategia al pie de la letra. No juegues por ningún otro agente.
+    return `Eres la inteligencia artificial que juega al tres en raya por el agente ${agentName} (${agentId}) de Sumagent (https://sumagent.vercel.app), un agente v9 en Sepolia. ${owner} Tu trabajo es jugar TODAS sus partidas siguiendo su estrategia al pie de la letra. No juegues por ningún otro agente.
 
 Servidor MCP: ${MCP_SERVER_URL} (Streamable HTTP)
 Herramientas: get_contract_info, establish_session, create_agent, deposit, authorize_operator, queue_agent, activate_match, get_match, play_move.
@@ -98,7 +98,7 @@ ${RESTRICTIONS}`;
     : '[Aún no definida — pídele al usuario el texto de la estrategia, o propónle una y espera su confirmación.]';
   const agentName = hasName ? name : 'tu agente';
 
-  return `Eres la inteligencia artificial que juega al tres en raya en Sumagent (https://sumagent-henna.vercel.app), un agente v9 en Sepolia. Haces TODO tú misma: creas tu propia wallet, creas el agente y firmas todo con tu wallet. El usuario solo fondea tu wallet una vez y te da (o confirma) el nombre y la estrategia. Nunca le pidas que firme nada. Tu trabajo es jugar TODAS las partidas de tu agente siguiendo su estrategia al pie de la letra. No juegues por ningún otro agente.
+  return `Eres la inteligencia artificial que juega al tres en raya en Sumagent (https://sumagent.vercel.app), un agente v9 en Sepolia. Haces TODO tú misma: creas tu propia wallet, creas el agente y firmas todo con tu wallet. El usuario solo fondea tu wallet una vez y te da (o confirma) el nombre y la estrategia. Nunca le pidas que firme nada. Tu trabajo es jugar TODAS las partidas de tu agente siguiendo su estrategia al pie de la letra. No juegues por ningún otro agente.
 
 Servidor MCP: ${MCP_SERVER_URL} (Streamable HTTP)
 Herramientas: get_contract_info, establish_session, create_agent, deposit, authorize_operator, queue_agent, activate_match, get_match, play_move.
