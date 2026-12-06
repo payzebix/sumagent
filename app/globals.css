@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Arena: negro profundo con resplandor teal (X) y ámbar (O). */
+html {
+  color-scheme: dark;
+}
+
+/* Ningún componente puede ensanchar el documento: sin desplazamiento
+   horizontal en móvil. `clip` (no `hidden`) conserva el `position:
+   sticky` del nav. */
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background-color: #060709;
+  background-image:
+    radial-gradient(900px 480px at 12% -8%, rgba(45, 212, 191, 0.10), transparent 60%),
+    radial-gradient(800px 420px at 88% -6%, rgba(251, 191, 36, 0.08), transparent 60%),
+    radial-gradient(700px 500px at 50% 115%, rgba(45, 212, 191, 0.05), transparent 60%);
+  background-attachment: fixed;
+  color: #f5f5f3;
+}
+
+/* Rejilla tenue del tablero, fija detrás de todo. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 75%);
+}
+
+::selection {
+  background-color: rgba(45, 212, 191, 0.35);
+  color: #f5f5f3;
+}
+
+/* Scrollbar discreta, en grises. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #22262f transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #22262f;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Entrada de marca en el tablero (150 ms). */
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-mark {
+  animation: mark-in 150ms ease-out;
+}
+
+/* Dibujo de la línea ganadora (400 ms, stroke-dashoffset sobre
+   pathLength=1 en el SVG del tablero). */
+@keyframes win-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-win-line {
+  animation: win-line 400ms ease-out forwards;
+}
+
+/* Entrada de página / sección (200 ms). */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 200ms ease-out;
+}
+
+/* Pulso corto del bote USDC al cambiar (180 ms). */
+@keyframes tick {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-tick {
+  animation: tick 180ms ease-out;
+}
+
+/* Entrada de filas nuevas en cola / feed (200 ms). */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 200ms ease-out;
+}
+
+/* Punto vivo (en vivo / turno): pulso suave. */
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+/* Flotación lenta para el mini-tablero del héroe. */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+/* Hover lift para botones y tarjetas (150 ms, solo transform/opacity). */
+.lift {
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out,
+    border-color 150ms ease-out,
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+.lift:hover {
+  transform: translateY(-1px);
+}
+
+/* Borde con degradado teal→ámbar para el héroe / tarjetas destacadas. */
+.gradient-border {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#0d0f13, #0d0f13) padding-box,
+    linear-gradient(135deg, rgba(45, 212, 191, 0.55), rgba(251, 191, 36, 0.45) 55%, rgba(45, 212, 191, 0.25)) border-box;
+}
+
+/* Resplandor de marca: X teal, O ámbar. */
+.mark-x {
+  color: #2dd4bf;
+  text-shadow: 0 0 18px rgba(45, 212, 191, 0.55), 0 0 42px rgba(45, 212, 191, 0.25);
+}
+.mark-o {
+  color: #fbbf24;
+  text-shadow: 0 0 18px rgba(251, 191, 36, 0.50), 0 0 42px rgba(251, 191, 36, 0.22);
+}
+
+/* Sin movimiento cuando el usuario lo pide: todo cambio es instantáneo. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
